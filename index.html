@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Well Soon, Wify!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Reset and Body Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FFF9F0; /* Soft Creamy Background */
+            color: #5D5D5D;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Container for the mobile view */
+        .phone-container {
+            width: 100%;
+            max-width: 400px;
+            background: #ffffff;
+            height: 100vh;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Page Styling */
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.6s ease-in-out;
+            transform: translateY(20px);
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+            z-index: 10;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: #FF8FAB; /* Soft Pink */
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #FFF0F5;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #8B8B8B;
+        }
+
+        /* Cute Buttons */
+        .btn {
+            background-color: #A2D2FF; /* Pastel Blue */
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-family: 'Fredoka One', cursive;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(162, 210, 255, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-secondary {
+            background-color: #FFC8DD; /* Pastel Pink */
+            box-shadow: 0 5px 15px rgba(255, 200, 221, 0.4);
+        }
+
+        /* Interactive Elements */
+        .emoji-container {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .medicine-box {
+            background: #F0F8FF;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 2px dashed #A2D2FF;
+            cursor: pointer;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Floating Bubbles Background Decoration */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 209, 220, 0.3);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        <div class="bubble" style="width: 100px; height: 100px; top: -20px; left: -20px;"></div>
+        <div class="bubble" style="width: 150px; height: 150px; bottom: 50px; right: -50px; background: rgba(162, 210, 255, 0.2);"></div>
+
+        <div class="page active" id="page1">
+            <div class="emoji-container">🥺👉👈</div>
+            <h1>Oh no...</h1>
+            <p>I heard my favorite person isn't feeling well. Is the tummy hurting a lot?</p>
+            <button class="btn" onclick="goToPage(2)">Yes, it hurts :(</button>
+        </div>
+
+        <div class="page" id="page2">
+            <div class="emoji-container">🧸💊</div>
+            <h1>Dr. Hubby's Care</h1>
+            <p>Here is your prescription. Tap the box to open!</p>
+            
+            <div class="medicine-box" onclick="giveComfort()">
+                <span id="comfort-text">Tap for magic ✨</span>
+            </div>
+
+            <button class="btn btn-secondary" onclick="goToPage(3)">Feeling a bit better?</button>
+        </div>
+
+        <div class="page" id="page3">
+            <div class="emoji-container">💖🏡</div>
+            <h1>Always Here</h1>
+            <p>
+                Just relax, okay? Don't worry about anything.<br>
+                You just rest and be my cute panda.<br>
+                <b>I love you so much!</b>
+            </p>
+            <button class="btn" onclick="goToPage(1)">Hug Me Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Simple function to navigate between pages
+        function goToPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        // Interaction for Page 2
+        function giveComfort() {
+            const messages = [
+                "Sending 1000 virtual kisses! 💋",
+                "Rubbing your tummy gently... 👋",
+                "You are the strongest girl! 💪",
+                "Here is a warm hug! 🫂"
+            ];
+            const textElement = document.getElementById('comfort-text');
+            // Pick a random message
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            textElement.innerText = randomMsg;
+            textElement.style.color = "#FF8FAB";
+            textElement.style.fontWeight = "bold";
+        }
+    </script>
+</body>
+</html>
+
